@@ -2,7 +2,6 @@
  * @file mm.c
  * @brief A 64-bit struct-based implicit free list memory allocator
  *
- * 15-213: Introduction to Computer Systems
  *
  *This is an explicit segragated list implementation of a memory
  *allocator It uses best fit to find block fits and implements a variety of
@@ -18,15 +17,6 @@
  * In essence, if I have looked through a certain number of indexes and
  * there is a best fit, I will not waste any more time trying to find the
  * most optimal one.
-
- *
- *************************************************************************
- *
- * ADVICE FOR STUDENTS.
- * - Step 0: Please read the writeup!
- * - Step 1: Write your heap checker.
- * - Step 2: Write contracts / debugging assert statements.
- * - Good luck, and have fun!
  *
  *************************************************************************
  *
@@ -45,8 +35,6 @@
 #include "memlib.h"
 #include "mm.h"
 
-/* Do not change the following! */
-
 #ifdef DRIVER
 /* create aliases for driver tests */
 #define malloc mm_malloc
@@ -57,18 +45,6 @@
 #define memcpy mem_memcpy
 #endif /* def DRIVER */
 
-/* You can change anything from here onward */
-
-/*
- *****************************************************************************
- * If DEBUG is defined (such as when running mdriver-dbg), these macros      *
- * are enabled. You can use them to print debugging output and to check      *
- * contracts only in debug mode.                                             *
- *                                                                           *
- * Only debugging macros with names beginning "dbg_" are allowed.            *
- * You may not define any other macros having arguments.                     *
- *****************************************************************************
- */
 #ifdef DEBUG
 /* When DEBUG is defined, these form aliases to useful functions */
 #define dbg_requires(expr) assert(expr)
@@ -165,12 +141,6 @@ static block_t *mini_free_list = NULL;
  * The functions below are short wrapper functions to perform                *
  * bit manipulation, pointer arithmetic, and other helper operations.        *
  *                                                                           *
- * We've given you the function header comments for the functions below      *
- * to help you understand how this baseline code works.                      *
- *                                                                           *
- * Note that these function header comments are short since the functions    *
- * they are describing are short as well; you will need to provide           *
- * adequate details for the functions that you write yourself!               *
  *****************************************************************************
  */
 
